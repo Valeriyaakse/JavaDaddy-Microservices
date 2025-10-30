@@ -2,17 +2,29 @@ spring:
   application:
     name: service_c
   kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    bootstrap-servers: kafka:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
 
   datasource:
-    url: ${DATASOURCE_URL}
-    password: ${DATASOURCE_PASSWORD}
-    username: ${DATASOURCE_USERNAME}
+    url: jdbc:postgresql://postgres:5432/service_c_db
+    password: 12345678
+    username: postgres
     driver-class-name: org.postgresql.Driver
+
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create
     show-sql: true
+    properties:
+      hibernate:
+        dialect=${SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT}
+
+service-c:
+  uri: http://service-c:8080
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
