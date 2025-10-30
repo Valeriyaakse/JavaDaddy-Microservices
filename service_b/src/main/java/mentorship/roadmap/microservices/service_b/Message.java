@@ -8,15 +8,16 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.redis.core.RedisHash;
 import org.springframework.data.redis.core.TimeToLive;
 
+import java.util.UUID;
+
 
 @RedisHash("messages")
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-@EqualsAndHashCode
 public class Message {
     @Id
-    private String id;
+    private UUID id;
     private String text;
     @TimeToLive
     private Long ttl = 300L;

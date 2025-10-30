@@ -1,6 +1,7 @@
 package mentorship.roadmap.microservices.service_c;
 
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -12,10 +13,10 @@ import java.util.UUID;
 
 @Service
 @AllArgsConstructor
+@Slf4j
 public class ServiceC {
     private final MessageMapper messageMapper;
     private final ServiceCRepository serviceCRepository;
-    private static final Logger log = LoggerFactory.getLogger(ServiceC.class);
     private final KafkaTemplate<String, String> kafkaTemplate;
 
     @Transactional

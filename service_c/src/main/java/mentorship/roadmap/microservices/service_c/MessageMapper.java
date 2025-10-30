@@ -10,7 +10,8 @@ public class MessageMapper {
         if (message == null) return null;
 
         MessageDto dto = new MessageDto();
-        dto.setId(message.getId() != null ? message.getId().toString() : null);
+        dto.setId(message.getId().toString());
+        //dto.setId(message.getId() != null ? message.getId().toString() : null);
         dto.setText(message.getText());
         return dto;
     }
@@ -19,9 +20,9 @@ public class MessageMapper {
         if (dto == null) return null;
 
         Message message = new Message();
-//        if (dto.getId() != null) {
-//            message.setId(UUID.fromString(dto.getId()));
-//        }
+       // if (dto.getId() != null) {
+            message.setId(UUID.fromString(dto.getId()));
+       // }
         message.setText(dto.getText());
         return message;
     }

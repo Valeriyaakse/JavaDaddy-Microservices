@@ -2,17 +2,20 @@ package mentorship.roadmap.microservices.service_a;
 
 
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @AllArgsConstructor
+@Slf4j
 public class ServiceA {
 
     private final ServiceARepository serviceARepository;
-    private static final Logger log = LoggerFactory.getLogger(ServiceA.class);
     private final ServiceBClient serviceBClient;
     private final MessageMapper messageMapper;
 
@@ -20,6 +23,7 @@ public class ServiceA {
     public void saveMessageToMongoDB(String message){
         try {
             Message msg = new Message();
+            msg.setId(UUID.randomUUID());
             msg.setText(message);
             serviceARepository.save(msg);
             callServiceB(messageMapper.toDto(msg));

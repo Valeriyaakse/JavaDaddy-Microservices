@@ -1,6 +1,7 @@
 package mentorship.roadmap.microservices.service_b;
 
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -9,10 +10,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 @AllArgsConstructor
 @Service
+@Slf4j
 public class ServiceB {
     private final MessageMapper messageMapper;
     private final ServiceBRepository serviceBRepository;
-    private static final Logger log = LoggerFactory.getLogger(ServiceB.class);
     private final ServiceCClient serviceBClient;
 
 

@@ -14,12 +14,11 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-@ToString
 public class Message {
 
     @Id
-@GeneratedValue(strategy = GenerationType.UUID)
-@Column(columnDefinition = "uuid", updatable = false, nullable = false)
+//@GeneratedValue(strategy = GenerationType.UUID)
+@Column(columnDefinition = "uuid", updatable = false)
 private UUID id;
 
     @Column(name = "message_text")
